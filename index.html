@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Mattel Electronics Basketball (1978) — Retro LED Handheld Replica</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="desk-stage">
+    <!-- Subtle ambient crimson bounce light cast from the LED screen onto the desk -->
+    <div class="ambient-glow" id="ambientGlow" aria-hidden="true"></div>
+
+    <div class="layout-grid" id="layoutGrid">
+      <!-- ==================== 1978 MATTEL HANDHELD UNIT ==================== -->
+      <section class="handheld-shell" id="handheldShell" aria-label="1978 Mattel Electronics Basketball Handheld">
+        <!-- Molded side grip serrations -->
+        <div class="grip grip-left" aria-hidden="true"></div>
+        <div class="grip grip-right" aria-hidden="true"></div>
+
+        <div class="faceplate">
+          <!-- Top Brushed Metallic Header -->
+          <header class="plate-header">
+            <div class="brand-block">
+              <div class="brand-mattel">MATTEL ELECTRONICS<span class="reg">&reg;</span></div>
+              <h1 class="brand-title">BASKETBALL</h1>
+              <div class="stripe-accent" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+            </div>
+            <div class="speaker-grille" aria-hidden="true" title="Piezo Speaker">
+              <span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+          </header>
+
+          <!-- Smoked Dark-Red Acrylic Display Window -->
+          <div class="display-bezel" id="displayBezel">
+            <div class="acrylic-lens">
+              <!-- Silkscreened Scoreboard Labels & 7-Segment LED Readout -->
+              <div class="scoreboard-strip" aria-label="Digital LED Scoreboard">
+                <div class="readout-group">
+                  <div class="readout-label">
+                    <span class="poss-pip" id="pipVisitor" aria-hidden="true"></span>
+                    <span>VIS</span>
+                  </div>
+                  <div class="seg-cluster" id="segVisitor" aria-label="Visitor Score"></div>
+                </div>
+
+                <div class="readout-group readout-center">
+                  <div class="readout-label">
+                    <span id="quarterLabel">Q1</span>
+                    <span class="label-sep">&bull;</span>
+                    <span>TIME</span>
+                  </div>
+                  <div class="seg-cluster" id="segTime" aria-label="Quarter Clock"></div>
+                </div>
+
+                <div class="readout-group">
+                  <div class="readout-label">
+                    <span>SHOT</span>
+                  </div>
+                  <div class="seg-cluster" id="segShot" aria-label="24-Second Shot Clock"></div>
+                </div>
+
+                <div class="readout-group">
+                  <div class="readout-label">
+                    <span>HOME</span>
+                    <span class="poss-pip" id="pipHome" aria-hidden="true"></span>
+                  </div>
+                  <div class="seg-cluster" id="segHome" aria-label="Home Score"></div>
+                </div>
+              </div>
+
+              <!-- Court Viewport: Silkscreened Half-Court SVG + 21 Discrete Red LEDs -->
+              <div class="court-viewport" id="courtViewport">
+                <!-- Authentic 1978 silkscreened half-court lines -->
+                <svg class="court-lines" viewBox="0 0 260 296" preserveAspectRatio="none" aria-hidden="true">
+                  <!-- Outer half-court boundary -->
+                  <rect x="10" y="14" width="240" height="274" rx="4" fill="none" stroke="currentColor" stroke-width="1.6" opacity="0.48" />
+                  <!-- Backboard -->
+                  <line x1="94" y1="22" x2="166" y2="22" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" opacity="0.78" />
+                  <line x1="130" y1="22" x2="130" y2="29" stroke="currentColor" stroke-width="2" opacity="0.72" />
+                  <!-- Hoop Rim surrounding the Basket LED -->
+                  <ellipse cx="130" cy="36" rx="19" ry="11" fill="none" stroke="#ff7a36" stroke-width="2" opacity="0.82" />
+                  <!-- Key / Free-Throw Lane (Columns 1 & 2, Rows 0..2) -->
+                  <rect x="72" y="14" width="116" height="162" fill="rgba(255, 118, 48, 0.045)" stroke="currentColor" stroke-width="1.4" opacity="0.52" />
+                  <!-- Lane hash marks -->
+                  <line x1="65" y1="74" x2="72" y2="74" stroke="currentColor" stroke-width="1.4" opacity="0.45" />
+                  <line x1="65" y1="112" x2="72" y2="112" stroke="currentColor" stroke-width="1.4" opacity="0.45" />
+                  <line x1="65" y1="146" x2="72" y2="146" stroke="currentColor" stroke-width="1.4" opacity="0.45" />
+                  <line x1="188" y1="74" x2="195" y2="74" stroke="currentColor" stroke-width="1.4" opacity="0.45" />
+                  <line x1="188" y1="112" x2="195" y2="112" stroke="currentColor" stroke-width="1.4" opacity="0.45" />
+                  <line x1="188" y1="146" x2="195" y2="146" stroke="currentColor" stroke-width="1.4" opacity="0.45" />
+                  <!-- Free-Throw Circle -->
+                  <path d="M 88 176 A 42 34 0 0 0 172 176" fill="none" stroke="currentColor" stroke-width="1.4" opacity="0.48" />
+                  <path d="M 88 176 A 42 34 0 0 1 172 176" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.34" />
+                  <!-- Midcourt Center Circle Arc at bottom -->
+                  <path d="M 84 288 A 46 32 0 0 1 176 288" fill="none" stroke="currentColor" stroke-width="1.4" opacity="0.45" />
+                </svg>
+
+                <!-- Dedicated Basket LED (centered inside the hoop rim) -->
+                <div class="basket-row">
+                  <div class="led-socket led-socket-basket" id="ledBasket" data-state="off" aria-label="Basket LED">
+                    <span class="led-diode"></span>
+                  </div>
+                </div>
+
+                <!-- 4 Columns x 5 Rows Court LED Grid (20 discrete diodes) -->
+                <div class="led-grid" id="ledGrid" role="grid" aria-label="4 by 5 LED Basketball Court"></div>
+
+                <!-- Quarter / Score / Power-Off Overlay Banner inside glass -->
+                <div class="lens-banner" id="lensBanner" aria-live="polite" hidden>
+                  <div class="lens-banner-title" id="lensBannerTitle"></div>
+                  <div class="lens-banner-sub" id="lensBannerSub"></div>
+                </div>
+              </div>
+
+              <!-- Specular glossy acrylic reflection overlay -->
+              <div class="acrylic-sheen" aria-hidden="true"></div>
+            </div>
+          </div>
+
+          <!-- Silkscreened Model Strip & Compact Live Callout -->
+          <div class="model-strip">
+            <span>MODEL 2437</span>
+            <span class="led-legend-mini">
+              <i class="dot-bright"></i> BALL
+              <i class="dot-dim"></i> DEFENSE (5)
+            </span>
+            <span id="skillBadge">PRO</span>
+          </div>
+
+          <!-- Separate Utility Button Strip: SCORE, NEW, and PLAYBOOK Toggle -->
+          <div class="utility-bar" role="group" aria-label="Game Utility Controls">
+            <button type="button" class="hw-btn utility-btn" id="btnScore" aria-label="Score and Pause">
+              SCORE
+            </button>
+            <button type="button" class="hw-btn utility-btn" id="btnReset" aria-label="New Game">
+              NEW
+            </button>
+            <button
+              type="button"
+              class="hw-btn utility-btn playbook-toggle-btn"
+              id="btnPlaybook"
+              aria-expanded="true"
+              aria-controls="playbookPanel"
+              aria-label="Toggle Court Side Playbook"
+            >
+              <span class="btn-led-pip" id="pipPlaybook" aria-hidden="true"></span>
+              <span>PLAYBOOK</span>
+            </button>
+          </div>
+
+          <!-- Mobile-Optimized Action Deck: Full-Width Arrow Keys Row + Giant SHOOT Spacebar -->
+          <div class="control-deck">
+            <!-- Dedicated Full-Width Directional Pad Row -->
+            <div class="dpad-row" role="group" aria-label="Directional Movement Controls">
+              <button type="button" class="hw-btn dir-btn dir-up" id="btnUp" data-dir="up" aria-label="Move Up">
+                <span class="arrow-glyph" aria-hidden="true">&#9650;</span>
+              </button>
+              <button type="button" class="hw-btn dir-btn dir-left" id="btnLeft" data-dir="left" aria-label="Move Left">
+                <span class="arrow-glyph" aria-hidden="true">&#9664;</span>
+              </button>
+              <button type="button" class="hw-btn dir-btn dir-down" id="btnDown" data-dir="down" aria-label="Move Down">
+                <span class="arrow-glyph" aria-hidden="true">&#9660;</span>
+              </button>
+              <button type="button" class="hw-btn dir-btn dir-right" id="btnRight" data-dir="right" aria-label="Move Right">
+                <span class="arrow-glyph" aria-hidden="true">&#9654;</span>
+              </button>
+            </div>
+
+            <!-- Giant Contoured SHOOT Spacebar in Front of the Arrows -->
+            <div class="shoot-row">
+              <button type="button" class="hw-btn shoot-spacebar" id="btnShoot" aria-label="Shoot Basketball">
+                <span class="spacebar-ridge" aria-hidden="true"></span>
+                <span class="btn-cap-label">SHOOT</span>
+                <span class="spacebar-sub">SPACEBAR</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Bottom Physical Slide Switch Bay -->
+          <div class="switch-bay">
+            <!-- Row 1: Power, Players, Sound -->
+            <div class="switch-row-top">
+              <div class="slide-switch-group" role="radiogroup" aria-label="Power Switch">
+                <div class="switch-labels">
+                  <span>OFF</span>
+                  <span>ON</span>
+                </div>
+                <div class="slide-track slide-track-2" id="switchPower" data-pos="1">
+                  <button type="button" class="slide-zone" data-power="0" aria-label="Power Off"></button>
+                  <button type="button" class="slide-zone" data-power="1" aria-label="Power On"></button>
+                  <div class="slide-thumb" aria-hidden="true"></div>
+                </div>
+              </div>
+
+              <div class="slide-switch-group" role="radiogroup" aria-label="Player Mode">
+                <div class="switch-labels">
+                  <span>1P</span>
+                  <span>2P</span>
+                </div>
+                <div class="slide-track slide-track-2" id="switchPlayers" data-pos="0">
+                  <button type="button" class="slide-zone" data-mode="1" aria-label="1 Player vs CPU"></button>
+                  <button type="button" class="slide-zone" data-mode="2" aria-label="2 Players Pass and Play"></button>
+                  <div class="slide-thumb" aria-hidden="true"></div>
+                </div>
+              </div>
+
+              <div class="slide-switch-group" role="radiogroup" aria-label="Piezo Sound">
+                <div class="switch-labels">
+                  <span>SFX</span>
+                  <span>MUTE</span>
+                </div>
+                <div class="slide-track slide-track-2" id="switchSound" data-pos="0">
+                  <button type="button" class="slide-zone" data-sound="on" aria-label="Sound On"></button>
+                  <button type="button" class="slide-zone" data-sound="off" aria-label="Mute Sound"></button>
+                  <div class="slide-thumb" aria-hidden="true"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Row 2: Dedicated 4-Level Difficulty Slide Switch -->
+            <div class="switch-row-difficulty">
+              <div class="slide-switch-group" role="radiogroup" aria-label="Difficulty Level">
+                <div class="switch-labels switch-labels-4">
+                  <span>ROOKIE</span>
+                  <span>PRO</span>
+                  <span>ALL-STAR</span>
+                  <span>LEGEND</span>
+                </div>
+                <div class="slide-track slide-track-4" id="switchDifficulty" data-pos="1">
+                  <button type="button" class="slide-zone" data-diff="1" aria-label="Rookie Difficulty"></button>
+                  <button type="button" class="slide-zone" data-diff="2" aria-label="Pro Difficulty"></button>
+                  <button type="button" class="slide-zone" data-diff="3" aria-label="All-Star Difficulty"></button>
+                  <button type="button" class="slide-zone" data-diff="4" aria-label="Legend Difficulty"></button>
+                  <div class="slide-thumb" aria-hidden="true"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TOGGLEABLE COURT SIDE PLAYBOOK ==================== -->
+      <aside class="desk-card" id="playbookPanel" aria-label="Court Side Playbook">
+        <div class="card-header-row">
+          <div>
+            <div class="card-badge">1978 HANDHELD REPLICA</div>
+            <h2 class="card-title">Court Side Playbook</h2>
+          </div>
+          <button type="button" class="card-close-btn" id="btnHidePlaybook" aria-label="Hide Playbook" title="Hide Playbook">
+            &times;
+          </button>
+        </div>
+
+        <!-- Live Play-by-Play LED Ticker -->
+        <div class="ticker-box" role="status" aria-live="polite">
+          <span class="ticker-dot" id="tickerDot"></span>
+          <span class="ticker-text" id="tickerText">TIP-OFF! ARROW KEYS TO DRIBBLE, SPACE TO SHOOT</span>
+        </div>
+
+        <!-- Keyboard Controls with Live Pressed States -->
+        <div class="card-section">
+          <h3 class="section-heading">Keyboard Controls</h3>
+          <div class="kbd-grid">
+            <div class="kbd-row">
+              <div class="kbd-cluster">
+                <kbd id="keyUp">&uarr;</kbd>
+                <kbd id="keyLeft">&larr;</kbd>
+                <kbd id="keyDown">&darr;</kbd>
+                <kbd id="keyRight">&rarr;</kbd>
+              </div>
+              <span>Move &amp; Dribble (or WASD)</span>
+            </div>
+            <div class="kbd-row">
+              <kbd class="kbd-wide" id="keySpace">SPACE</kbd>
+              <span>Shoot toward Basket</span>
+            </div>
+            <div class="kbd-row">
+              <div class="kbd-cluster">
+                <kbd id="keyP">P</kbd>
+                <kbd id="keyR">R</kbd>
+                <kbd id="keyM">M</kbd>
+                <kbd id="keyB">B</kbd>
+              </div>
+              <span>Score &bull; New &bull; Mute &bull; Playbook</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Box Score Stats -->
+        <div class="card-section">
+          <h3 class="section-heading">Live Box Score</h3>
+          <table class="box-score">
+            <thead>
+              <tr>
+                <th>TEAM</th>
+                <th>PTS</th>
+                <th>FG</th>
+                <th>OREB</th>
+                <th>BLK</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr id="rowVisitor">
+                <td><span class="team-tag" id="tagVisitor">VISITOR (CPU)</span></td>
+                <td id="statVisPts">0</td>
+                <td id="statVisFg">0/0</td>
+                <td id="statVisOreb">0</td>
+                <td id="statVisBlk">0</td>
+              </tr>
+              <tr id="rowHome">
+                <td><span class="team-tag" id="tagHome">HOME (YOU)</span></td>
+                <td id="statHomePts">0</td>
+                <td id="statHomeFg">0/0</td>
+                <td id="statHomeOreb">0</td>
+                <td id="statHomeBlk">0</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Display Options -->
+        <div class="card-section options-section">
+          <label class="toggle-option">
+            <input type="checkbox" id="toggleZones">
+            <span>Show Shot % Zones on Court</span>
+          </label>
+          <label class="toggle-option">
+            <input type="checkbox" id="toggleHighGlow" checked>
+            <span>Enhanced Acrylic LED Bloom</span>
+          </label>
+        </div>
+
+        <!-- Open Authentic 1978 Manual Dialog -->
+        <button type="button" class="manual-btn" id="btnOpenManual">
+          <span>Read 1978 Rules &amp; Defender AI Guide</span>
+          <span aria-hidden="true">&rarr;</span>
+        </button>
+      </aside>
+    </div>
+  </main>
+
+  <!-- ==================== NATIVE 1978 MANUAL DIALOG ==================== -->
+  <dialog class="manual-dialog" id="manualDialog" aria-labelledby="manualTitle">
+    <div class="manual-paper">
+      <header class="manual-header">
+        <div>
+          <div class="manual-kicker">MATTEL ELECTRONICS &bull; MODEL 2437 (1978)</div>
+          <h2 id="manualTitle">Official Rules &amp; Defender AI</h2>
+        </div>
+        <button type="button" class="dialog-close" id="btnCloseManual" aria-label="Close Manual">&times;</button>
+      </header>
+
+      <div class="manual-body">
+        <section>
+          <h3>The 1978 LED Court</h3>
+          <p>
+            The original 1978 handheld ran on a National Semiconductor <strong>MM5799</strong> microcontroller driving
+            <strong>20 discrete red court LEDs</strong> arranged in a <strong>4 &times; 5 half-court grid</strong> plus
+            <strong>1 Basket LED</strong> centered inside the hoop rim. Your ball carrier glows as a
+            <strong>bright, pulsing LED</strong> while the <strong>5 computer defenders</strong> glow as dimmer red dashes.
+          </p>
+        </section>
+
+        <section>
+          <h3>How the 5 Defenders Move</h3>
+          <p>
+            Defenders run a rhythmic <strong>2–3 half-court zone &amp; pursuit shell</strong> across rows 1–4
+            (leaving the backcourt inbound row open so you can always reset plays and never get stuck in a back corner):
+          </p>
+          <ul>
+            <li><strong>Rim Protector (1):</strong> Patrols rows 0–1 right in front of the hoop to contest and reject layups.</li>
+            <li><strong>Wing Guards (2):</strong> Slide laterally to seal off the left and right driving lanes.</li>
+            <li><strong>On-Ball &amp; Help Defenders (2):</strong> Shade your driving lane while keeping at least one open escape move.</li>
+          </ul>
+          <p class="pro-tip">
+            <strong>Classic 1978 Juke Strategy:</strong> Drive hard to one wing to pull the defenders sideways,
+            then step back and cut across the open opposite lane for an uncontested look under the basket!
+          </p>
+        </section>
+
+        <section>
+          <h3>Shooting, Blocks &amp; Rebounds</h3>
+          <ul>
+            <li><strong>2 Points per Basket:</strong> No 3-point line in 1978 (that arrived in <em>Basketball 2</em> in 1979).</li>
+            <li><strong>Distance Matters:</strong> Under-the-rim shots hit ~90% when open; free-throw line ~58%; backcourt heaves ~16%.</li>
+            <li><strong>Blocked Shots:</strong> Shooting with a defender standing directly in front of your shot path risks a rejection and turnover.</li>
+            <li><strong>Rebounds:</strong> Missed shots clank off the rim to a nearby LED cell. If you're closer to the bounce, you snag an <strong>Offensive Rebound</strong> and get a fresh 24-second shot clock!</li>
+          </ul>
+        </section>
+
+        <section>
+          <h3>Clocks, Difficulty &amp; Modes</h3>
+          <ul>
+            <li><strong>24-Second Shot Clock:</strong> Starts on your first move. Beeps urgently under 5 seconds — shoot before <code>00</code> or turn it over!</li>
+            <li><strong>4 Quarters (12.0 Simulated Min):</strong> Plays at compressed 1978 Mattel tempo (~60s real time per quarter). Ties go to Overtime! Buzzer beaters released before <code>0.0</code> count!</li>
+            <li><strong>4 Difficulty Levels:</strong> Slide the bottom difficulty switch across <code>ROOKIE</code>, <code>PRO</code>, <code>ALL-STAR</code>, and <code>LEGEND</code> to crank up defender speed, active step count, and shot blocking.</li>
+            <li><strong>1P vs. 2P:</strong> In <code>1P</code>, you play HOME and watch Visitor (CPU) run brisk animated possessions on the LED grid. In <code>2P</code>, alternate possessions on the keyboard or touchscreen!</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </dialog>
+
+  <script defer src="js/audio.js"></script>
+  <script defer src="js/engine.js"></script>
+  <script defer src="js/ui.js"></script>
+</body>
+</html>
